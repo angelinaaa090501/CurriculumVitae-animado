@@ -1,1 +1,2 @@
-# CurriculumVitae-animado
+# CurriculumVitae
+Angelina Häringer
