@@ -40,10 +40,16 @@
   <main id="main-content">
     <!-- Hero -->
     <section class="hero" id="home" aria-labelledby="hero-title">
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+        <source src="Background.mp4" type="video/mp4">
+      </video>
+      <div class="hero-overlay" aria-hidden="true"></div>
+
       <div class="hero-copy reveal">
         <p class="eyebrow">Currículum / 2026</p>
-        <h1 id="hero-title">Angelina<br>Häringer</h1>
-        <p class="hero-subtitle">Máster en Estrategia e Innovación en el Turismo (M.A.)<br>Hochschule München</p>
+        <h1 id="hero-title">Angelina <span>Häringer</span></h1>
+        <p class="hero-subtitle">M.A. Tourismusstrategie &amp; International Management</p>
+        <p class="hero-intro">Internationaler Blick, analytisches Denken und Leidenschaft für nachhaltige Tourismuserlebnisse.</p>
         <div class="hero-actions">
           <button class="button button-dark" type="button" data-print>
             Descargar currículum <span aria-hidden="true">→</span>
@@ -52,10 +58,10 @@
         </div>
       </div>
 
-      <div class="hero-visual reveal">
-        <img class="profile-photo" src="assets/Bewerbungsfoto.jpg" alt="Retrato de Angelina Häringer">
-        <p class="image-caption">Cádiz, España</p>
-      </div>
+      <a class="scroll-cue" href="#perfil">
+        <span>Weiter entdecken</span>
+        <span class="scroll-cue-line" aria-hidden="true"></span>
+      </a>
     </section>
 
     <!-- Profil -->

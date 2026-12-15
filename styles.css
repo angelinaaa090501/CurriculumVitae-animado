@@ -5,6 +5,7 @@
   --light-gray: #ebeef0;
   --mid-gray: #767677;
   --accent: #0033ff;
+  --warm-accent: #d7b785;
   --font-main: "Archivo", Arial, sans-serif;
   --space-xs: 0.5rem;
   --space-sm: 1rem;
@@ -25,10 +26,12 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 7rem;
+  overflow-x: hidden;
 }
 
 body {
   margin: 0;
+  overflow-x: hidden;
   color: var(--black);
   background: var(--white);
   font-family: var(--font-main);
@@ -95,9 +98,10 @@ button {
 
 /* --- Navigation --- */
 .site-header {
-  position: sticky;
+  position: absolute;
   top: 0;
   z-index: 100;
+  width: 100%;
 }
 
 .top-bar {
@@ -105,7 +109,7 @@ button {
   display: grid;
   place-items: center;
   padding: 0.35rem var(--page-padding);
-  background: var(--black);
+  background: rgba(0, 0, 0, 0.18);
   color: var(--white);
   text-align: center;
 }
@@ -125,8 +129,9 @@ button {
   align-items: center;
   justify-content: space-between;
   padding: 0 var(--page-padding);
-  border-bottom: 1px solid var(--black);
-  background: var(--white);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+  background: transparent;
+  color: var(--white);
 }
 
 .brand {
@@ -156,7 +161,7 @@ button {
 .menu-toggle > span:not(.sr-only) {
   width: 1.5rem;
   height: 2px;
-  background: var(--black);
+  background: var(--white);
   transition: transform var(--transition);
 }
 
@@ -176,6 +181,7 @@ button {
   gap: 0;
   padding: 2rem var(--page-padding);
   background: var(--white);
+  color: var(--black);
   transform: translateX(100%);
   visibility: hidden;
   transition: transform var(--transition), visibility var(--transition);
@@ -196,7 +202,7 @@ button {
 }
 
 .nav-links a[aria-current="page"] {
-  color: var(--accent);
+  color: var(--warm-accent);
 }
 
 /* --- Gemeinsame Elemente --- */
@@ -299,33 +305,75 @@ button {
 
 /* --- Hero --- */
 .hero {
-  min-height: calc(100vh - 6.5rem);
-  display: grid;
-  gap: var(--space-lg);
-  align-items: center;
-  padding: var(--space-lg) var(--page-padding);
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(8rem, 16vh, 12rem) var(--page-padding) clamp(4.5rem, 9vh, 7rem);
   overflow: hidden;
+  background: #151515;
+  color: var(--white);
+}
+
+.hero-video,
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-video {
+  z-index: 0;
+  width: 100vw;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-overlay {
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.68) 0%, rgba(0, 0, 0, 0.28) 58%, rgba(0, 0, 0, 0.18) 100%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.58) 0%, transparent 55%);
 }
 
 .hero-copy {
   position: relative;
-  z-index: 1;
+  z-index: 2;
+  width: min(100%, 64rem);
 }
 
 .hero h1 {
-  margin: 0;
-  font-size: clamp(3.5rem, 12vw, 10.5rem);
-  font-weight: 900;
-  line-height: 0.82;
-  letter-spacing: -0.07em;
+  margin: 0 0 var(--space-md);
+  font-size: clamp(3.25rem, 9.5vw, 8.75rem);
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: -0.065em;
   text-transform: uppercase;
 }
 
+.hero h1 span {
+  display: block;
+  color: var(--warm-accent);
+}
+
+.hero .eyebrow {
+  color: rgba(255, 255, 255, 0.72);
+}
+
 .hero-subtitle {
-  margin: var(--space-md) 0;
-  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  max-width: 44rem;
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.15rem, 2.3vw, 1.75rem);
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.25;
+}
+
+.hero-intro {
+  max-width: 39rem;
+  margin: 0 0 var(--space-md);
+  color: rgba(255, 255, 255, 0.78);
+  font-size: clamp(0.95rem, 1.35vw, 1.1rem);
 }
 
 .hero-actions {
@@ -335,27 +383,61 @@ button {
   gap: var(--space-sm);
 }
 
-.hero-visual {
-  width: min(82%, 24rem);
-  min-width: 0;
-  justify-self: center;
+.hero .button-dark {
+  border-color: var(--white);
+  background: var(--white);
+  color: var(--black);
 }
 
-.profile-photo {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: center top;
-  border: 2px solid var(--black);
+.hero .button-dark:hover {
+  background: transparent;
+  color: var(--white);
 }
 
-.image-caption {
-  margin: 0.75rem 0 0;
-  color: var(--mid-gray);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+.hero .text-link {
+  color: var(--white);
+}
+
+.scroll-cue {
+  position: absolute;
+  right: var(--page-padding);
+  bottom: clamp(2rem, 5vh, 4rem);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--white);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-decoration: none;
   text-transform: uppercase;
+}
+
+.scroll-cue-line {
+  width: clamp(3rem, 7vw, 6rem);
+  height: 1px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.scroll-cue-line::after {
+  content: "";
+  display: block;
+  width: 55%;
+  height: 100%;
+  background: var(--white);
+  animation: scroll-line 1.8s ease-in-out infinite;
+}
+
+@keyframes scroll-line {
+  0% {
+    transform: translateX(-110%);
+  }
+  50%,
+  100% {
+    transform: translateX(210%);
+  }
 }
 
 /* --- Profil --- */
@@ -766,6 +848,10 @@ button {
     align-items: center;
   }
 
+  .hero-actions {
+    flex-direction: row;
+  }
+
   .timeline-item {
     grid-template-columns: 11rem 1fr;
   }
@@ -781,6 +867,40 @@ button {
   }
 }
 
+@media (max-width: 479px) and (max-height: 700px) {
+  .hero {
+    padding: 6.25rem var(--page-padding) 2rem;
+  }
+
+  .hero h1 {
+    margin-bottom: 0.75rem;
+    font-size: clamp(2.75rem, 14vw, 3.25rem);
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+
+  .hero-intro {
+    margin-bottom: 0.75rem;
+    font-size: 0.85rem;
+  }
+
+  .hero-actions {
+    gap: 0.65rem;
+  }
+
+  .hero .button {
+    min-height: 3.25rem;
+    gap: 1rem;
+    padding: 0.75rem 0.9rem;
+  }
+
+  .scroll-cue {
+    display: none;
+  }
+}
+
 @media (min-width: 900px) {
   .menu-toggle {
     display: none;
@@ -793,6 +913,7 @@ button {
     gap: clamp(1rem, 2vw, 2.25rem);
     padding: 0;
     background: transparent;
+    color: var(--white);
     transform: none;
     visibility: visible;
   }
@@ -802,15 +923,6 @@ button {
     border: 0;
     font-size: 0.72rem;
     letter-spacing: 0.06em;
-  }
-
-  .hero {
-    grid-template-columns: minmax(0, 1.35fr) minmax(20rem, 0.65fr);
-  }
-
-  .hero-visual {
-    justify-self: end;
-    width: min(100%, 24rem);
   }
 
   .profile-grid {
@@ -832,10 +944,6 @@ button {
 }
 
 @media (min-width: 1200px) {
-  .hero h1 {
-    font-size: clamp(6.5rem, 10vw, 10.5rem);
-  }
-
   .experience-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -878,21 +986,44 @@ button {
 
   .hero {
     min-height: 0;
-    grid-template-columns: 2fr 1fr;
+    display: block;
     padding: 0 0 12mm;
+    background: var(--white);
+    color: var(--black);
+  }
+
+  .hero-video,
+  .hero-overlay,
+  .scroll-cue {
+    display: none;
+  }
+
+  .hero-copy {
+    width: auto;
   }
 
   .hero h1 {
     font-size: 42pt;
   }
 
+  .hero h1 span {
+    display: inline;
+    color: var(--black);
+  }
+
+  .hero .eyebrow,
+  .hero-intro {
+    color: var(--mid-gray);
+  }
+
   .hero-subtitle {
     font-size: 12pt;
   }
 
-  .profile-photo {
-    max-height: 55mm;
-    object-fit: contain;
+  .hero .button-dark {
+    border-color: var(--black);
+    background: var(--black);
+    color: var(--white);
   }
 
   .section {
